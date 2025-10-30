@@ -22,7 +22,7 @@ namespace Silaghi_Tania_lab2.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Silaghi_Tania_lab2.Models.AuthorName", b =>
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -36,7 +36,7 @@ namespace Silaghi_Tania_lab2.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AuthorName");
+                    b.ToTable("Author");
                 });
 
             modelBuilder.Entity("Silaghi_Tania_lab2.Models.Book", b =>
@@ -72,6 +72,46 @@ namespace Silaghi_Tania_lab2.Migrations
                     b.ToTable("Book");
                 });
 
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
+
             modelBuilder.Entity("Silaghi_Tania_lab2.Models.Publisher", b =>
                 {
                     b.Property<int>("ID")
@@ -91,7 +131,7 @@ namespace Silaghi_Tania_lab2.Migrations
 
             modelBuilder.Entity("Silaghi_Tania_lab2.Models.Book", b =>
                 {
-                    b.HasOne("Silaghi_Tania_lab2.Models.AuthorName", "AuthorName")
+                    b.HasOne("Silaghi_Tania_lab2.Models.Author", "Author")
                         .WithMany("Books")
                         .HasForeignKey("AuthorID");
 
@@ -99,14 +139,43 @@ namespace Silaghi_Tania_lab2.Migrations
                         .WithMany("Books")
                         .HasForeignKey("PublisherID");
 
-                    b.Navigation("AuthorName");
+                    b.Navigation("Author");
 
                     b.Navigation("Publisher");
                 });
 
-            modelBuilder.Entity("Silaghi_Tania_lab2.Models.AuthorName", b =>
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.BookCategory", b =>
+                {
+                    b.HasOne("Silaghi_Tania_lab2.Models.Book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Silaghi_Tania_lab2.Models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.Author", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.Book", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Silaghi_Tania_lab2.Models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
                 });
 
             modelBuilder.Entity("Silaghi_Tania_lab2.Models.Publisher", b =>
