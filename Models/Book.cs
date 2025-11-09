@@ -8,7 +8,6 @@ namespace Silaghi_Tania_lab2.Models
     {
         public int ID { get; set; }
 
-
         [Display(Name = "Book Title")]
         public string Title { get; set; }  
         
@@ -26,6 +25,7 @@ namespace Silaghi_Tania_lab2.Models
         public int? PublisherID { get; set; }
         public Publisher? Publisher { get; set; }
 
+        public ICollection<Borrowing>? Borrowings { get; set; }
         public ICollection<BookCategory>? BookCategories { get; set; }
 
     }
