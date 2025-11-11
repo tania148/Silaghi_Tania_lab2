@@ -9,6 +9,8 @@ namespace Silaghi_Tania_lab2.Models
         public int ID { get; set; }
 
         [Display(Name = "Book Title")]
+        [Required(ErrorMessage = "Titlul este obligatoriu!")]
+        [StringLength(150, MinimumLength = 3)]
         public string Title { get; set; }  
         
         public int? AuthorID {  get; set; }
@@ -16,6 +18,7 @@ namespace Silaghi_Tania_lab2.Models
 
 
         [Column(TypeName ="decimal(6,2)")]
+        [Range(0.01, 500)]
         public decimal Price { get; set; }
 
 
